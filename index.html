@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STEEL STORM — 3D Tank Battle</title>
+  <meta name="description" content="Game bắn xe tăng 3D một người chơi, xây dựng bằng Three.js." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div class="hud-top">
+      <div class="panel hp-panel">
+        <div class="hp-row">
+          <span class="label">GIÁP XE</span>
+          <span id="hp-text" class="hp-value">100</span>
+        </div>
+        <div class="bar"><div id="hp-fill"></div></div>
+      </div>
+      <div class="hud-stats">
+        <div class="panel stat">
+          <span class="label">LÀN SÓNG</span>
+          <span id="wave-text" class="value">01</span>
+        </div>
+        <div class="panel stat">
+          <span class="label">ĐIỂM</span>
+          <span id="score-text" class="value">0000</span>
+        </div>
+        <div class="panel stat">
+          <span class="label">ĐỊCH</span>
+          <span id="enemy-text" class="value danger">0</span>
+        </div>
+      </div>
+    </div>
+    <div class="hud-bottom">
+      <span><b>WASD</b> di chuyển</span>
+      <span><b>CHUỘT</b> ngắm</span>
+      <span><b>CHUỘT TRÁI / SPACE</b> khai hỏa</span>
+      <span><b>P</b> tạm dừng</span>
+      <span><b>M</b> âm thanh</span>
+    </div>
+  </div>
+
+  <div id="crosshair"></div>
+  <div id="hitmarker"></div>
+  <div id="banner"></div>
+  <div id="damage-flash"></div>
+
+  <div id="start-screen" class="overlay">
+    <div class="overlay-inner">
+      <div class="tag">THREE.JS · 3D TANK COMBAT</div>
+      <h1>STEEL<span>STORM</span></h1>
+      <p class="subtitle">Chỉ huy chiếc chiến xa duy nhất còn lại.<br />Trụ vững qua từng làn sóng xe tăng địch.</p>
+      <div class="controls-grid">
+        <div class="ctrl"><span class="key">W A S D</span>Di chuyển thân xe</div>
+        <div class="ctrl"><span class="key">CHUỘT</span>Xoay tháp pháo &amp; ngắm</div>
+        <div class="ctrl"><span class="key">CHUỘT TRÁI</span>Khai hỏa</div>
+        <div class="ctrl"><span class="key">P / ESC</span>Tạm dừng</div>
+      </div>
+      <button id="start-btn" class="btn">BẮT ĐẦU CHIẾN ĐẤU</button>
+      <div class="foot">Mỗi làn sóng mới sẽ đông và nguy hiểm hơn. Hạ gục địch để ghi điểm.</div>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="overlay hidden">
+    <div class="overlay-inner small">
+      <div class="tag">SYSTEM · PAUSED</div>
+      <h2>TẠM DỪNG</h2>
+      <p class="subtitle">Chiến trường đang chờ bạn quay lại.</p>
+      <button id="resume-btn" class="btn">TIẾP TỤC</button>
+      <div class="foot">Nhấn P hoặc ESC để tiếp tục.</div>
+    </div>
+  </div>
+
+  <div id="gameover-screen" class="overlay hidden">
+    <div class="overlay-inner small">
+      <div class="tag danger">XE TĂNG BỊ HẠ</div>
+      <h2 class="danger">THẤT BẠI</h2>
+      <p class="subtitle">Chiến xa đã bị phá hủy. Kẻ địch vẫn còn trên chiến trường.</p>
+      <div class="result-row">
+        <div class="result"><span class="label">ĐIỂM</span><span id="final-score" class="value">0</span></div>
+        <div class="result"><span class="label">LÀN SÓNG</span><span id="final-wave" class="value">1</span></div>
+      </div>
+      <button id="restart-btn" class="btn">TÁI XUẤT TRẬN</button>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
